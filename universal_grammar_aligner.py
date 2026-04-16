@@ -3,7 +3,6 @@ import random
 import copy
 import os
 import spacy
-from spacy.cli import download
 from unidecode import unidecode
 from gtts import gTTS
 import io
@@ -27,12 +26,8 @@ SUPPORTED_LANGUAGES = {
 
 @st.cache_resource
 def load_nlp(model_name):
-    try:
-        return spacy.load(model_name)
-    except OSError:
-        st.info(f"Downloading linguistic model '{model_name}' for the first time... This will take a minute.")
-        download(model_name)
-        return spacy.load(model_name)
+    # The models are already safely installed by requirements.txt!
+    return spacy.load(model_name)
 
 POS_TAGS = {
     'S': {'label': 'Subject', 'bg': '#DBEAFE', 'text': '#1D4ED8'},
