@@ -3,6 +3,7 @@ import random
 import copy
 import os
 import spacy
+from spacy.cli import download
 from unidecode import unidecode
 from gtts import gTTS
 import io
@@ -30,7 +31,7 @@ def load_nlp(model_name):
         return spacy.load(model_name)
     except OSError:
         st.info(f"Downloading linguistic model '{model_name}' for the first time... This will take a minute.")
-        os.system(f"python -m spacy download {model_name}")
+        download(model_name)
         return spacy.load(model_name)
 
 POS_TAGS = {
@@ -50,7 +51,6 @@ MISMATCH = -2
 GAP = -2
 
 def generate_audio(text, mode):
-    """Generates an mp3 audio file in memory using an accent that matches the flavor."""
     if "Creole" in mode:
         lang_code = 'nl'
         tld = 'nl'
@@ -382,7 +382,6 @@ def main():
         with col2:
             st.success(f"**Your Conlang ({conlang_name})**\n\n\"{con_sentence}\"")
             
-            # --- AUDIO PLAYER INJECTION ---
             is_complete = "[" not in con_sentence and "]" not in con_sentence
             if is_complete and con_sentence:
                 audio_bytes = generate_audio(con_sentence, linguistic_mode)
