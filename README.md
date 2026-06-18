@@ -33,18 +33,18 @@ Each language is parsed using a spaCy language model.
 
 1. **Parse the sentence**
 
-   The input sentence is processed with spaCy. Every word is assigned a simplified grammatical role (subject, verb, object, adjective, adverb, determiner, preposition, auxiliary, or conjunction)
+The input sentence is processed with spaCy. Every word is assigned a simplified grammatical role (subject, verb, object, adjective, adverb, determiner, preposition, auxiliary, or conjunction)
 
 2. **Generate conlang vocabulary**
 
 Each source word is transformed into a conlang word, with selectable styles.
    
-   The following styles are currently supported:
+The following styles are currently supported:
 
-   - **Creole** changes words toward English-based creole-like forms
-   - **Islander** restricts sounds toward simpler vowel-heavy forms
-   - **Nordic** adds harsher spelling patterns and umlauts
-   - **Alien/Slang** generates more random-looking words
+- **Creole** changes words toward English-based creole-like forms
+- **Islander** restricts sounds toward simpler vowel-heavy forms
+- **Nordic** adds harsher spelling patterns and umlauts
+- **Alien/Slang** generates more random-looking words
 
 4. **Mutate the grammar**
 
