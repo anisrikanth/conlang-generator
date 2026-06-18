@@ -31,15 +31,13 @@ Each language is parsed using a spaCy language model.
 
 ## How it works
 
-The app does four things:
-
 1. **Parse the sentence**
 
-The input sentence is processed with spaCy. Every word is assigned a simplified grammatical role (subject, verb, object, adjective, adverb, determiner, preposition, auxiliary, or conjunction)
+   The input sentence is processed with spaCy. Every word is assigned a simplified grammatical role (subject, verb, object, adjective, adverb, determiner, preposition, auxiliary, or conjunction)
 
 2. **Generate conlang vocabulary**
 
-   Each source word is transformed into a conlang word, with selectable styles.
+Each source word is transformed into a conlang word, with selectable styles.
    
    The following styles are currently supported:
 
