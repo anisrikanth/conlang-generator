@@ -60,3 +60,9 @@ Input:
 
 ```txt
 The quick cat eats the fish
+```
+
+Output (60% grammatical similarity to English):
+```txt
+"Kuikk kat eats na di di ko fish"
+```
